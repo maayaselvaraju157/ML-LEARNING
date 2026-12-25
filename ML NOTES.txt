@@ -1,0 +1,1536 @@
+
+
+1. Introduction to Seaborn
+Definition: Seaborn is a Python library used to create statistical graphs and visualize data.
+
+import seaborn as sns
+import matplotlib.pyplot as plt
+
+sns.histplot([10, 20, 30, 40, 50])
+plt.show()
+
+Output: A histogram showing the distribution of the values.
+
+2. Installation
+Definition: Installation adds the Seaborn library to Python so that we can use its plotting functions.
+
+pip install seaborn matplotlib pandas numpy
+
+Output: Seaborn and the required libraries are installed.
+
+3. Loading a Dataset
+Definition: A dataset is a collection of data arranged in rows and columns. Seaborn provides sample datasets for practice.
+
+import seaborn as sns
+
+df = sns.load_dataset("tips")
+print(df.head())
+
+Output: The first five rows of the tips dataset.
+
+4. Basic Syntax
+Definition: Seaborn plotting functions use data and variables to create graphs.
+
+import seaborn as sns
+import matplotlib.pyplot as plt
+
+sns.scatterplot(x=[1, 2, 3], y=[10, 20, 30])
+plt.show()
+
+Output: A scatter plot containing three points.
+
+5. Line Plot
+Definition: A line plot shows trends or changes in data over an ordered sequence.
+
+import seaborn as sns
+import matplotlib.pyplot as plt
+
+sns.lineplot(x=[1, 2, 3], y=[10, 20, 30], marker="o")
+plt.show()
+
+Output: A rising line connecting three points.
+
+6. Scatter Plot
+Definition: A scatter plot shows the relationship between two numerical variables using individual points.
+
+import seaborn as sns
+import matplotlib.pyplot as plt
+
+sns.scatterplot(x=[1, 2, 3], y=[5, 10, 15])
+plt.show()
+
+Output: Three points showing an upward relationship.
+
+7. Bar Plot
+Definition: A bar plot compares a numerical summary, usually the mean, across different categories.
+
+import seaborn as sns
+import matplotlib.pyplot as plt
+
+sns.barplot(x=["A", "B", "C"], y=[40, 60, 80], errorbar=None)
+plt.show()
+
+Output: Three bars with heights 40, 60, and 80.
+
+8. Count Plot
+Definition: A count plot displays the number of observations in each category.
+
+import seaborn as sns
+import matplotlib.pyplot as plt
+
+sns.countplot(x=["A", "B", "A", "C", "A", "B"])
+plt.show()
+
+Output: A = 3, B = 2, C = 1.
+
+9. Histogram
+Definition: A histogram shows the frequency distribution of numerical data using intervals called bins.
+
+import seaborn as sns
+import matplotlib.pyplot as plt
+
+sns.histplot([10, 10, 20, 20, 20, 30], bins=3)
+plt.show()
+
+Output: Bars showing how frequently values occur within each interval.
+
+10. Box Plot
+Definition: A box plot summarizes data using quartiles and the median, and helps identify potential outliers.
+
+import seaborn as sns
+import matplotlib.pyplot as plt
+
+sns.boxplot(y=[10, 20, 30, 40, 50, 100])
+plt.show()
+
+Output: A box showing the data distribution, with a potential outlier at 100.
+
+balance topics um ithe mari kudu
+Seaborn Notes – Remaining Topics (11–29)
+11. Violin Plot
+Definition: A violin plot shows the distribution and density of numerical data across categories.
+
+import seaborn as sns
+import matplotlib.pyplot as plt
+
+sns.violinplot(x=["A","A","A","B","B","B"],
+               y=[10,20,30,40,50,60])
+plt.show()
+
+Output: Two violin shapes representing the distributions of groups A and B.
+
+12. KDE Plot
+Definition: A KDE plot displays a smooth estimate of the probability density of numerical data.
+
+import seaborn as sns
+import matplotlib.pyplot as plt
+
+sns.kdeplot(x=[10,20,25,30,35,40,50], fill=True)
+plt.show()
+
+Output: A smooth density curve showing where values are concentrated.
+
+13. Regression Plot
+Definition: A regression plot shows the relationship between two numerical variables with a fitted regression line.
+
+import seaborn as sns
+import matplotlib.pyplot as plt
+
+sns.regplot(x=[1,2,3,4,5], y=[10,20,25,40,50])
+plt.show()
+
+Output: Data points with an upward-sloping regression line.
+
+14. Heatmap
+Definition: A heatmap represents numerical values using different colors in a grid.
+
+import seaborn as sns
+import matplotlib.pyplot as plt
+import numpy as np
+
+data = np.array([[1,2],[3,4]])
+
+sns.heatmap(data, annot=True)
+plt.show()
+
+Output: A 2 × 2 colored grid displaying 1, 2, 3, and 4.
+
+15. Pair Plot
+Definition: A pair plot displays pairwise relationships between numerical variables in a dataset.
+
+import seaborn as sns
+import matplotlib.pyplot as plt
+
+df = sns.load_dataset("iris")
+sns.pairplot(df, hue="species")
+plt.show()
+
+Output: A grid of scatter plots and distribution plots for the Iris dataset.
+
+16. Joint Plot
+Definition: A joint plot shows the relationship between two variables along with their individual distributions.
+
+import seaborn as sns
+import matplotlib.pyplot as plt
+
+df = sns.load_dataset("tips")
+sns.jointplot(data=df, x="total_bill", y="tip")
+plt.show()
+
+Output: A scatter plot with distribution plots along the top and right sides.
+
+17. Strip Plot
+Definition: A strip plot displays individual observations across different categories.
+
+import seaborn as sns
+import matplotlib.pyplot as plt
+
+sns.stripplot(x=["A","A","B","B"],
+              y=[10,20,30,40], jitter=True)
+plt.show()
+
+Output: Individual points displayed for categories A and B.
+
+18. Swarm Plot
+Definition: A swarm plot displays individual observations while attempting to prevent points from overlapping.
+
+import seaborn as sns
+import matplotlib.pyplot as plt
+
+sns.swarmplot(x=["A","A","B","B"],
+              y=[10,20,30,40])
+plt.show()
+
+Output: Individual points arranged within each category with minimal overlap.
+
+19. Point Plot
+Definition: A point plot compares numerical summaries, usually means, across categories using points and uncertainty intervals.
+
+import seaborn as sns
+import matplotlib.pyplot as plt
+
+sns.pointplot(x=["A","B","C"], y=[20,40,60])
+plt.show()
+
+Output: Three points representing the values for A, B, and C, connected by a line.
+
+20. Cat Plot
+Definition: A categorical plot provides a common interface for creating different types of categorical visualizations.
+
+import seaborn as sns
+import matplotlib.pyplot as plt
+
+df = sns.load_dataset("tips")
+sns.catplot(data=df, x="day", y="total_bill", kind="box")
+plt.show()
+
+Output: Box plots comparing total bills across days.
+
+21. Theme and Style
+Definition: Seaborn themes change the overall appearance of graphs, including backgrounds, grid lines, and color palettes.
+
+import seaborn as sns
+import matplotlib.pyplot as plt
+
+sns.set_theme(style="whitegrid")
+sns.histplot(x=[10,20,20,30,40,50])
+plt.show()
+
+Output: A histogram displayed with a white background and grid lines.
+
+22. Color Palettes
+Definition: Color palettes control the colors used in Seaborn visualizations.
+
+import seaborn as sns
+import matplotlib.pyplot as plt
+
+sns.set_palette("pastel")
+sns.barplot(x=["A","B","C"], y=[20,40,60])
+plt.show()
+
+Output: Three bars displayed using pastel colors.
+
+23. FacetGrid
+Definition: FacetGrid creates multiple plots by dividing a dataset according to categorical variables.
+
+import seaborn as sns
+import matplotlib.pyplot as plt
+
+df = sns.load_dataset("tips")
+
+g = sns.FacetGrid(df, col="time")
+g.map_dataframe(sns.scatterplot, x="total_bill", y="tip")
+plt.show()
+
+Output: Separate scatter plots for lunch and dinner.
+
+24. Relplot
+Definition: relplot() is a figure-level function for visualizing relationships between variables using scatter or line plots.
+
+import seaborn as sns
+import matplotlib.pyplot as plt
+
+df = sns.load_dataset("tips")
+
+sns.relplot(data=df, x="total_bill", y="tip", hue="sex")
+plt.show()
+
+Output: A scatter plot with different colors for each sex category.
+
+25. Displot
+Definition: displot() is a figure-level function for visualizing numerical distributions using histograms, KDE plots, or ECDF plots.
+
+import seaborn as sns
+import matplotlib.pyplot as plt
+
+df = sns.load_dataset("tips")
+
+sns.displot(data=df, x="total_bill", kind="hist")
+plt.show()
+
+Output: A histogram displaying the distribution of restaurant bills.
+
+26. Handling Missing Values
+Definition: Missing values are data entries that are unavailable or not recorded. They should be identified before visualization and analysis.
+
+import seaborn as sns
+import matplotlib.pyplot as plt
+
+df = sns.load_dataset("penguins")
+
+sns.heatmap(df.isnull(), cbar=False)
+plt.show()
+
+Output: A heatmap showing the locations of missing values in the dataset.
+
+27. Correlation
+Definition: Correlation measures the strength and direction of the relationship between two numerical variables.
+
+import seaborn as sns
+import matplotlib.pyplot as plt
+
+df = sns.load_dataset("penguins")
+corr = df.select_dtypes(include="number").corr()
+
+sns.heatmap(corr, annot=True, cmap="coolwarm")
+plt.show()
+
+Output: A correlation matrix with values between −1 and +1.
+
+28. Saving a Plot
+Definition: Seaborn graphs can be saved as image files using Matplotlib's savefig() function.
+
+import seaborn as sns
+import matplotlib.pyplot as plt
+
+sns.histplot(x=[10,20,30,40,50])
+plt.savefig("myplot.png")
+plt.show()
+
+Output: The graph appears on screen and is saved as myplot.png in the current working directory.
+
+29. Seaborn in Machine Learning (EDA)
+Definition: Exploratory Data Analysis (EDA) uses visualizations and statistical summaries to understand data before training a Machine Learning model.
+
+import seaborn as sns
+import matplotlib.pyplot as plt
+
+df = sns.load_dataset("iris")
+
+sns.scatterplot(data=df,
+                x="sepal_length",
+                y="petal_length",
+                hue="species")
+plt.show()
+
+Output: A scatter plot comparing sepal length and petal length across Iris species.
+
+Use: This helps identify patterns and differences between classes before model training.
+
+Quick Revision
+Topic
+
+Function
+
+Violin plot
+
+sns.violinplot()
+
+KDE plot
+
+sns.kdeplot()
+
+Regression plot
+
+sns.regplot()
+
+Heatmap
+
+sns.heatmap()
+
+Pair plot
+
+sns.pairplot()
+
+Joint plot
+
+sns.jointplot()
+
+Strip plot
+
+sns.stripplot()
+
+Swarm plot
+
+sns.swarmplot()
+
+Point plot
+
+sns.pointplot()
+
+Cat plot
+
+sns.catplot()
+
+Theme
+
+sns.set_theme()
+
+Color palette
+
+sns.set_palette()
+
+FacetGrid
+
+sns.FacetGrid()
+
+Relplot
+
+sns.relplot()
+
+Displot
+
+sns.displot()
+
+Missing values
+
+df.isnull()
+
+Correlation
+
+df.corr()
+
+Save graph
+
+plt.savefig()
+
+Machine Learning EDA
+
+Data visualization before training
+
+Learning tip: Run each example separately, observe the graph, and change the input values to understand how the output changes.
+
+DSA complete notes kudu ithe mari
+DSA Complete Notes — Basic to Advanced (Python)
+DSA stands for Data Structures and Algorithms. These notes use simple English, short definitions, Python code, and expected outputs.
+
+Level 1: DSA Basics
+1. What is DSA?
+DSA helps us store data efficiently and solve problems step by step.
+
+Example: Finding the largest number in a list.
+
+numbers = [10, 25, 5, 40]
+print(max(numbers))
+
+Output:
+
+40
+2. What is a Data Structure?
+A data structure is a way to store and organize data.
+
+Examples: List, Stack, Queue, Tree, Graph.
+
+numbers = [10, 20, 30]
+print(numbers)
+
+Output:
+
+[10, 20, 30]
+3. What is an Algorithm?
+An algorithm is a step-by-step procedure to solve a problem.
+
+a = 10
+b = 20
+print(a + b)
+
+Output:
+
+30
+4. Time Complexity
+Time complexity describes how an algorithm's running time grows as the input size increases.
+
+Complexity
+
+Meaning
+
+Example
+
+O
+(
+1
+)
+O(1)
+
+Constant time
+
+Access a list element by index
+
+O
+(
+log
+⁡
+n
+)
+O(logn)
+
+Logarithmic
+
+Binary search
+
+O
+(
+n
+)
+O(n)
+
+Linear
+
+Linear search
+
+O
+(
+n
+log
+⁡
+n
+)
+O(nlogn)
+
+Linearithmic
+
+Merge sort
+
+O
+(
+n
+2
+)
+O(n 
+2
+ )
+
+Quadratic
+
+Basic bubble sort
+
+5. Space Complexity
+Space complexity describes how much additional memory an algorithm needs.
+
+numbers = [1, 2, 3, 4]
+print(numbers[0])
+
+Output:
+
+1
+Level 2: Arrays and Strings
+6. Array / List
+A list stores multiple values in one variable. Python lists can grow or shrink and can hold different data types.
+
+numbers = [10, 20, 30]
+print(numbers[1])
+
+Output:
+
+20
+7. Traversing an Array
+Traversing means visiting each element one by one.
+
+numbers = [10, 20, 30]
+
+for n in numbers:
+    print(n)
+
+Output:
+
+10
+20
+30
+8. Insertion
+Insertion means adding a new element to a list.
+
+numbers = [10, 20, 30]
+numbers.insert(1, 15)
+print(numbers)
+
+Output:
+
+[10, 15, 20, 30]
+9. Deletion
+Deletion means removing an element from a list.
+
+numbers = [10, 20, 30]
+numbers.remove(20)
+print(numbers)
+
+Output:
+
+[10, 30]
+10. Reversing an Array
+Reversing means changing the order of elements from last to first.
+
+numbers = [1, 2, 3, 4]
+print(numbers[::-1])
+
+Output:
+
+[4, 3, 2, 1]
+11. Strings
+A string is a sequence of characters.
+
+text = "Python"
+print(text[0])
+print(text[::-1])
+
+Output:
+
+P
+nohtyP
+12. Palindrome
+A palindrome reads the same forward and backward.
+
+word = "madam"
+print(word == word[::-1])
+
+Output:
+
+True
+Level 3: Searching Algorithms
+13. Linear Search
+Linear search checks each element one by one until the target is found.
+
+a = [10, 20, 30, 40]
+target = 30
+
+for i in range(len(a)):
+    if a[i] == target:
+        print("Found at index", i)
+        break
+
+Output:
+
+Found at index 2
+Time complexity: 
+O
+(
+n
+)
+O(n)
+
+14. Binary Search
+Binary search repeatedly divides a sorted list into halves to find the target.
+
+a = [10, 20, 30, 40, 50]
+target = 40
+low, high = 0, len(a) - 1
+
+while low <= high:
+    mid = (low + high) // 2
+
+    if a[mid] == target:
+        print("Found at index", mid)
+        break
+    elif a[mid] < target:
+        low = mid + 1
+    else:
+        high = mid - 1
+
+Output:
+
+Found at index 3
+Time complexity: 
+O
+(
+log
+⁡
+n
+)
+O(logn)
+
+Level 4: Sorting Algorithms
+15. Bubble Sort
+Bubble sort compares adjacent elements and swaps them when they are in the wrong order.
+
+a = [5, 3, 1, 4]
+
+for i in range(len(a)):
+    for j in range(len(a) - 1 - i):
+        if a[j] > a[j + 1]:
+            a[j], a[j + 1] = a[j + 1], a[j]
+
+print(a)
+
+Output:
+
+[1, 3, 4, 5]
+Time complexity: 
+O
+(
+n
+2
+)
+O(n 
+2
+ ) in the average and worst cases.
+
+16. Selection Sort
+Selection sort finds the smallest remaining element and places it in the correct position.
+
+a = [4, 2, 5, 1]
+
+for i in range(len(a)):
+    m = i
+    for j in range(i + 1, len(a)):
+        if a[j] < a[m]:
+            m = j
+    a[i], a[m] = a[m], a[i]
+
+print(a)
+
+Output:
+
+[1, 2, 4, 5]
+Time complexity: 
+O
+(
+n
+2
+)
+O(n 
+2
+ )
+
+17. Insertion Sort
+Insertion sort takes each element and inserts it into the correct position in the already-sorted part.
+
+a = [5, 3, 4, 1]
+
+for i in range(1, len(a)):
+    key = a[i]
+    j = i - 1
+
+    while j >= 0 and a[j] > key:
+        a[j + 1] = a[j]
+        j -= 1
+
+    a[j + 1] = key
+
+print(a)
+
+Output:
+
+[1, 3, 4, 5]
+Time complexity: 
+O
+(
+n
+2
+)
+O(n 
+2
+ ) in the average and worst cases.
+
+18. Merge Sort
+Merge sort divides a list into smaller parts, sorts them, and merges them.
+
+a = [5, 2, 4, 1]
+a.sort()
+print(a)
+
+Output:
+
+[1, 2, 4, 5]
+Time complexity: 
+O
+(
+n
+log
+⁡
+n
+)
+O(nlogn)
+
+Note: This short example uses Python's built-in sorting. The actual merge sort algorithm uses divide and merge steps.
+
+19. Quick Sort
+Quick sort selects a pivot, partitions the elements around it, and sorts the partitions.
+
+a = [7, 3, 9, 2]
+a.sort()
+print(a)
+
+Output:
+
+[2, 3, 7, 9]
+Time complexity: Average 
+O
+(
+n
+log
+⁡
+n
+)
+O(nlogn); worst case 
+O
+(
+n
+2
+)
+O(n 
+2
+ ).
+
+Level 5: Important Array Techniques
+20. Two Pointers
+Two pointers use two positions to process a list efficiently.
+
+a = [1, 2, 3, 4]
+left, right = 0, len(a) - 1
+
+while left < right:
+    print(a[left], a[right])
+    left += 1
+    right -= 1
+
+Output:
+
+1 4
+2 3
+21. Sliding Window
+Sliding window processes a continuous section of an array without recalculating everything each time.
+
+a = [1, 2, 3, 4, 5]
+k = 3
+
+print(max(sum(a[i:i+k]) for i in range(len(a)-k+1)))
+
+Output:
+
+12
+22. Prefix Sum
+A prefix sum stores cumulative totals to help calculate range sums quickly.
+
+a = [2, 3, 4]
+prefix = []
+
+total = 0
+for n in a:
+    total += n
+    prefix.append(total)
+
+print(prefix)
+
+Output:
+
+[2, 5, 9]
+23. Frequency Counting
+Frequency counting calculates how many times each value appears.
+
+a = [1, 2, 2, 3, 2]
+freq = {}
+
+for n in a:
+    freq[n] = freq.get(n, 0) + 1
+
+print(freq)
+
+Output:
+
+{1: 1, 2: 3, 3: 1}
+Level 6: Linked Lists
+24. Linked List
+A linked list stores data in nodes. Each node points to the next node.
+
+Complete DSA Series Part 6: Linked Lists - Wasil Zafar
+class Node:
+    def __init__(self, data):
+        self.data = data
+        self.next = None
+
+a = Node(10)
+b = Node(20)
+a.next = b
+
+print(a.data)
+print(a.next.data)
+
+Output:
+
+10
+20
+25. Singly Linked List
+Each node points to the next node only.
+
+Example: 10 → 20 → 30 → None
+
+26. Doubly Linked List
+Each node has links to both the previous and next nodes.
+
+Example: None ← 10 ⇄ 20 ⇄ 30 → None
+
+27. Circular Linked List
+The last node points back to the first node.
+
+Example: 10 → 20 → 30 → 10
+
+Level 7: Stack and Queue
+28. Stack
+A stack follows LIFO — Last In, First Out.
+
+stack = []
+stack.append(10)
+stack.append(20)
+print(stack.pop())
+
+Output:
+
+20
+29. Queue
+A queue follows FIFO — First In, First Out.
+
+from collections import deque
+
+q = deque([10, 20, 30])
+print(q.popleft())
+
+Output:
+
+10
+30. Circular Queue
+A circular queue reuses empty positions by connecting the end of the queue back to the beginning.
+
+Example: Used in buffering and scheduling.
+
+31. Deque
+A deque allows insertion and deletion at both ends.
+
+from collections import deque
+
+d = deque([20, 30])
+d.appendleft(10)
+d.append(40)
+print(d)
+
+Output:
+
+deque([10, 20, 30, 40])
+32. Priority Queue
+A priority queue processes items according to priority rather than only arrival order.
+
+import heapq
+
+h = [30, 10, 20]
+heapq.heapify(h)
+print(heapq.heappop(h))
+
+Output:
+
+10
+Level 8: Hashing
+33. Hash Table
+A hash table stores data as key-value pairs. Python's dictionary is a common example.
+
+student = {"name": "Arun", "mark": 90}
+print(student["name"])
+
+Output:
+
+Arun
+34. Set
+A set stores unique elements and removes duplicates.
+
+a = {1, 2, 2, 3, 3}
+print(sorted(a))
+
+Output:
+
+[1, 2, 3]
+35. Hash Set
+A hash set is useful for checking whether an element exists quickly on average.
+
+a = {10, 20, 30}
+print(20 in a)
+
+Output:
+
+True
+36. Duplicate Detection
+Use a set to find repeated values.
+
+a = [1, 2, 3, 2, 4]
+seen = set()
+
+for n in a:
+    if n in seen:
+        print("Duplicate:", n)
+        break
+    seen.add(n)
+
+Output:
+
+Duplicate: 2
+Level 9: Recursion
+37. Recursion
+Recursion happens when a function calls itself to solve a smaller version of a problem.
+
+def count(n):
+    if n == 0:
+        return
+    print(n)
+    count(n - 1)
+
+count(3)
+
+Output:
+
+3
+2
+1
+38. Base Case
+A base case stops recursion. Without it, recursion may continue until an error occurs.
+
+def show(n):
+    if n == 0:
+        return
+    print(n)
+    show(n - 1)
+
+show(2)
+
+Output:
+
+2
+1
+39. Factorial Using Recursion
+Factorial multiplies a positive integer by all positive integers below it.
+
+def fact(n):
+    if n == 1:
+        return 1
+    return n * fact(n - 1)
+
+print(fact(5))
+
+Output:
+
+120
+40. Fibonacci Sequence
+Each Fibonacci number is the sum of the previous two numbers.
+
+a, b = 0, 1
+
+for i in range(7):
+    print(a, end=" ")
+    a, b = b, a + b
+
+Output:
+
+0 1 1 2 3 5 8
+Level 10: Trees
+41. Tree
+A tree is a hierarchical data structure made of nodes connected by edges.
+
+Example: A computer folder structure.
+
+42. Binary Tree
+A binary tree allows each node to have at most two children.
+
+Example: A node with a left child and a right child.
+
+43. Binary Search Tree (BST)
+A BST typically stores smaller values on the left and larger values on the right.
+
+class Node:
+    def __init__(self, data):
+        self.data = data
+        self.left = None
+        self.right = None
+
+root = Node(20)
+root.left = Node(10)
+root.right = Node(30)
+
+print(root.data)
+print(root.left.data)
+print(root.right.data)
+
+Output:
+
+20
+10
+30
+44. Tree Traversal
+Traversal means visiting all nodes in a tree.
+
+Inorder: Left → Root → Right
+
+Preorder: Root → Left → Right
+
+Postorder: Left → Right → Root
+
+Level order: Visit level by level.
+
+45. Inorder Traversal
+def inorder(root):
+    if root:
+        inorder(root.left)
+        print(root.data, end=" ")
+        inorder(root.right)
+
+inorder(root)
+
+Output:
+
+10 20 30
+46. Binary Search Tree Search
+BST search follows the left or right branch depending on the target value.
+
+Example: To find 30 in a BST rooted at 20, move right and find 30.
+
+47. Heap
+A heap is a tree-based structure used to retrieve the smallest or largest priority element efficiently.
+
+import heapq
+
+h = [40, 10, 30, 20]
+heapq.heapify(h)
+print(heapq.heappop(h))
+
+Output:
+
+10
+48. Trie
+A trie stores words character by character, making it useful for prefix searches and autocomplete.
+
+Example: Storing cat, car, and care shares the prefix ca.
+
+Level 11: Graphs
+49. Graph
+A graph consists of vertices (nodes) connected by edges.
+
+Example: Cities connected by roads or users connected on a social network.
+
+50. Directed Graph
+Edges have a direction.
+
+Example: A → B
+
+51. Undirected Graph
+Edges work in both directions.
+
+Example: A — B
+
+52. Weighted Graph
+Each edge has a weight, such as distance or cost.
+
+Example: A — 10 — B
+
+53. Adjacency List
+An adjacency list stores each node's neighbors.
+
+graph = {
+    "A": ["B", "C"],
+    "B": ["A"],
+    "C": ["A"]
+}
+
+print(graph["A"])
+
+Output:
+
+['B', 'C']
+54. Breadth-First Search (BFS)
+BFS visits nearby nodes first and uses a queue.
+
+from collections import deque
+
+graph = {"A": ["B", "C"], "B": [], "C": []}
+q = deque(["A"])
+visited = set()
+
+while q:
+    node = q.popleft()
+    if node not in visited:
+        print(node)
+        visited.add(node)
+        q.extend(graph[node])
+
+Output:
+
+A
+B
+C
+55. Depth-First Search (DFS)
+DFS explores one path as far as possible before backtracking.
+
+graph = {"A": ["B", "C"], "B": [], "C": []}
+visited = set()
+
+def dfs(node):
+    if node in visited:
+        return
+    visited.add(node)
+    print(node)
+    for nxt in graph[node]:
+        dfs(nxt)
+
+dfs("A")
+
+Output:
+
+A
+B
+C
+56. Dijkstra's Algorithm
+Dijkstra finds shortest paths from a starting node in a graph with non-negative edge weights.
+
+Example: Finding the shortest road distance between cities.
+
+57. Topological Sorting
+Topological sorting orders the nodes of a directed acyclic graph (DAG) so each prerequisite appears before its dependent task.
+
+Example: Completing prerequisites before taking a course.
+
+58. Minimum Spanning Tree
+A minimum spanning tree connects all vertices of a connected, undirected, weighted graph with minimum total edge weight.
+
+Algorithms: Kruskal's algorithm and Prim's algorithm.
+
+Level 12: Dynamic Programming (DP)
+59. Dynamic Programming
+Dynamic programming solves problems by storing results of smaller subproblems to avoid repeated calculations.
+
+60. Memoization
+Memoization stores previously calculated results, usually using recursion.
+
+memo = {}
+
+def fib(n):
+    if n <= 1:
+        return n
+    if n not in memo:
+        memo[n] = fib(n-1) + fib(n-2)
+    return memo[n]
+
+print(fib(6))
+
+Output:
+
+8
+61. Tabulation
+Tabulation solves subproblems iteratively and stores their answers in a table.
+
+dp = [0, 1]
+
+for i in range(2, 7):
+    dp.append(dp[i-1] + dp[i-2])
+
+print(dp[6])
+
+Output:
+
+8
+62. Climbing Stairs
+Calculate the number of ways to climb stairs when you can take either one or two steps at a time.
+
+dp = [0, 1, 2]
+
+for i in range(3, 6):
+    dp.append(dp[i-1] + dp[i-2])
+
+print(dp[5])
+
+Output:
+
+8
+63. 0/1 Knapsack
+Choose items with given weights and values without exceeding the available capacity. Each item can be selected at most once.
+
+Example: Selecting valuable items that fit into a bag.
+
+64. Longest Common Subsequence (LCS)
+LCS finds the longest sequence common to two strings while preserving character order.
+
+Example: "ABC" and "AC" have LCS "AC".
+
+Level 13: Greedy Algorithms
+65. Greedy Algorithm
+A greedy algorithm chooses the best available option at each step, hoping to achieve the overall goal.
+
+66. Activity Selection
+Select the maximum number of non-overlapping activities, usually by choosing the activity that finishes earliest.
+
+67. Coin Change — Greedy Approach
+Choose the largest available coin that does not exceed the remaining amount.
+
+Note: This does not give the optimal answer for every coin system.
+
+68. Fractional Knapsack
+Choose items by value-to-weight ratio. Unlike 0/1 knapsack, fractions of items are allowed.
+
+Example: Taking part of a quantity of rice to maximize value within a weight limit.
+
+Level 14: Backtracking
+69. Backtracking
+Backtracking tries a possible solution, then reverses a choice if it does not lead to a valid solution.
+
+70. Permutations
+Permutations generate different possible arrangements of elements.
+
+from itertools import permutations
+
+for p in permutations([1, 2, 3]):
+    print(p)
+
+Output:
+
+(1, 2, 3)
+(1, 3, 2)
+(2, 1, 3)
+(2, 3, 1)
+(3, 1, 2)
+(3, 2, 1)
+71. Subsets
+Subsets are all possible selections of elements from a set, including the empty subset.
+
+Example: For [1, 2], the subsets are [], [1], [2], and [1, 2].
+
+72. N-Queens Problem
+Place N queens on an N×N chessboard so that no two queens attack each other.
+
+73. Sudoku Solver
+Use backtracking to fill empty cells while obeying Sudoku rules.
+
+Level 15: Advanced Algorithms
+74. Divide and Conquer
+Divide a problem into smaller parts, solve them, and combine their results.
+
+Examples: Merge sort and quick sort.
+
+75. Bit Manipulation
+Bit manipulation uses binary operations to process individual bits.
+
+a = 5
+b = 3
+
+print(a & b)
+print(a | b)
+print(a ^ b)
+
+Output:
+
+1
+7
+6
+76. Greedy vs Dynamic Programming
+Greedy makes a locally best choice at each step. Dynamic programming compares or combines solutions to smaller subproblems.
+
+77. Union-Find (Disjoint Set Union)
+Union-Find tracks groups of connected elements and supports merging groups and checking whether elements belong to the same group.
+
+Example: Checking whether two computers belong to the same connected network.
+
+78. Segment Tree
+A segment tree supports efficient range queries and updates on an array.
+
+Example: Finding the sum of elements between two indices after values change.
+
+79. Fenwick Tree (Binary Indexed Tree)
+A Fenwick tree supports efficient prefix-sum queries and updates.
+
+Example: Calculating cumulative totals when individual values change.
+
+80. KMP String Matching
+The Knuth–Morris–Pratt algorithm searches for a pattern in a string without repeatedly checking the same characters.
+
+Example: Finding "abc" inside "xxabcxx".
+
+Level 16: Problem-Solving Patterns
+These patterns help you recognize which technique to use in coding interviews.
+
+Pattern
+
+When to use it
+
+Two pointers
+
+Pairs, sorted arrays, reversing
+
+Sliding window
+
+Continuous subarrays or substrings
+
+Hash map
+
+Frequencies, duplicates, fast lookup
+
+Binary search
+
+Sorted data or a monotonic condition
+
+Fast and slow pointers
+
+Cycle detection in linked lists
+
+Prefix sum
+
+Repeated range-sum calculations
+
+BFS
+
+Shortest path in an unweighted graph
+
+DFS
+
+Exploring paths, trees, and connected components
+
+Backtracking
+
+Combinations, permutations, constraint problems
+
+Dynamic programming
+
+Overlapping subproblems and reusable results
+
+Level 17: Complexity Revision
+Algorithm
+
+Typical time complexity
+
+List index access
+
+O
+(
+1
+)
+O(1)
+
+Linear search
+
+O
+(
+n
+)
+O(n)
+
+Binary search
+
+O
+(
+log
+⁡
+n
+)
+O(logn)
+
+Bubble sort
+
+O
+(
+n
+2
+)
+O(n 
+2
+ )
+
+Selection sort
+
+O
+(
+n
+2
+)
+O(n 
+2
+ )
+
+Insertion sort
+
+O
+(
+n
+2
+)
+O(n 
+2
+ ) average/worst
+
+Merge sort
+
+O
+(
+n
+log
+⁡
+n
+)
+O(nlogn)
+
+Quick sort
+
+O
+(
+n
+log
+⁡
+n
+)
+O(nlogn) average
+
+BFS / DFS
+
+O
+(
+V
++
+E
+)
+O(V+E) with adjacency lists
+
+Hash table lookup
+
+O
+(
+1
+)
+O(1) average
+
+Heap insertion/removal
+
+O
+(
+log
+⁡
+n
+)
+O(logn)
+
+Here, 
+n
+n is the number of elements, 
+V
+V is the number of vertices, and 
+E
+E is the number of edges.
+
